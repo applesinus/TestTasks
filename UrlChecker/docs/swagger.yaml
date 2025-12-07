@@ -1,0 +1,74 @@
+basePath: /
+definitions:
+  model.IncomingRequest:
+    properties:
+      links:
+        items:
+          type: string
+        type: array
+      links_list:
+        items:
+          type: integer
+        type: array
+    type: object
+  model.OutgoingCheckResponse:
+    properties:
+      links:
+        additionalProperties:
+          type: string
+        type: object
+      links_num:
+        type: integer
+    type: object
+  model.RestartResponse:
+    properties:
+      links_num:
+        type: integer
+      message:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: API for checking URL availability and getting reports.
+  title: URL Checker publiv API
+  version: "1.0"
+paths:
+  /:
+    post:
+      consumes:
+      - application/json
+      description: Accepts a POST request with either a list of URLs to check, or
+        a list of task IDs to generate a PDF report.
+      parameters:
+      - description: To check urls use field 'links_list'. To get the report use 'links_num'.
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/model.IncomingRequest'
+      produces:
+      - application/json
+      - application/pdf
+      responses:
+        "200":
+          description: Success response when getting a PDF report
+          schema:
+            type: file
+        "400":
+          description: Invalid JSON or Invalid request
+          schema:
+            type: string
+        "405":
+          description: Use POST method
+          schema:
+            type: string
+        "503":
+          description: Server is restarting. Please use sent links_num value to check
+            the status of the chunk later.
+          schema:
+            $ref: '#/definitions/model.RestartResponse'
+      summary: Process URL checks or request reports
+      tags:
+      - URLChecker
+swagger: "2.0"
