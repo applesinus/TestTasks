@@ -4,13 +4,13 @@
 ## ТЗ
 Необходимо написать веб-сервер, в который пользователь может отправлять ссылки на интернет-ресурсы, как по одной ссылке, так и сразу несколько ссылок. Сервис должен в ответ отправлять пользователю статусы этих интернет-ресурсов (доступен/недоступен) и номер присвоенный данному набору ссылок.
 
-```json
+```
     req:{"links": ["google.com", "malformedlink.gg"]}
 
     resp:{"links":{"google.com":"available", "malformedlink.gg":"not avaliable"}, links_num: 1}
 ```
 
-```json
+```
     req:{"links": ["gg.c", "yandex.ru"]}
 
     resp:{"links":{"gg.c":"not available", "yandex.ru":"avaliable"}, links_num: 2}
@@ -18,7 +18,7 @@
 
 Так же пользователь может отправить запрос со списком номеров ранее отправленных ссылок (`links_num`), а сервис должен будет вернуть `.pdf `файл с отчетом о статусе интернет-ресурсов, входящих в этот список.
 
-```json
+```
     req:{"links_list":[1, 2]}
 
     resp:pdf with info (a/na) for google.com, malformedlink.gg, gg.c, yandex.ru
